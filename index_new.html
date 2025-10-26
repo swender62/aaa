@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋科学科学学习成果展示</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#0e3a80',
+                        accent: '#3b82f6',
+                        light: '#eff6ff',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 20px 0 rgba(0, 0, 0, 0.1)',
+                        'hover': '0 10px 30px 0 rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #1a56db 0%, #0e3a80 100%);
+            }
+            .bg-gradient-card {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 255, 0.9) 100%);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .bg-gradient-button {
+                background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+                transition: all 0.3s ease;
+            }
+            .bg-gradient-button:hover {
+                background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+                transform: translateY(-2px);
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a56db;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0e3a80;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 内容切换动画 */
+        .content-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .content-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 卡片悬停效果 */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans bg-cover bg-fixed" style="background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/37bf871aee96434f9bb8ef35c7e23c92~tplv-a9rns2rl98-image.image?rcl=20251026131539854FC17156B5A744D71F&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1764047770&x-signature=KgdvacLhsUmwGi5pYpYll3rud3M%3D')">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-blue text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-shadow">
+                <i class="fa fa-water mr-2"></i>海洋科学学习成果
+            </h1>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#class-notes" class="hover:text-light transition-custom font-medium">课堂收获</a></li>
+                    <li><a href="#research" class="hover:text-light transition-custom font-medium">调研成果</a></li>
+                    <li><a href="#resources" class="hover:text-light transition-custom font-medium">资源链接</a></li>
+                </ul>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-secondary">
+            <div class="container mx-auto px-4 py-2">
+                <ul class="space-y-2">
+                    <li><a href="#class-notes" class="block py-2 hover:text-light transition-light transition-custom">课堂收获</a></li>
+                    <li><a href="#research" class="block py-2 hover:text-light transition-custom">调研成果</a></li>
+                    <li><a href="#resources" class="block py-2 hover:text-light transition-custom">资源链接</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 装饰性侧边元素 -->
+    <div class="fixed top-0 bottom-0 left-0 w-16 md:w-24 pointer-events-none z-0 opacity-30 hidden md:block">
+        <img src="https://p26-doubao-search-sign.byteimg.com/labis/614704acd3dcf2ee434ca7b465f3b427~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777007749&x-signature=bBy75xGW93aX%2FMhZsegQpfLjVpU%3D" alt="海洋装饰" class="h-full w-full object-cover object-left">
+    </div>
+    <div class="fixed top-0 bottom-0 right-0 w-16 md:w-24 pointer-events-none z-0 opacity-30 hidden md:block">
+        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2348347929798770703~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1777007749&x-signature=6DL3zI2aFqY%2BeeRV1qk7BF3choA%3D" alt="海洋漩涡装饰" class="h-full w-full object-cover object-right">
+    </div>
+    
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <!-- 欢迎横幅 -->
+        <section class="mb-12 text-center relative overflow-hidden" data-aos="fade-up">
+            <div class="bg-gradient-blue rounded-xl shadow-custom p-6 md:p-10 text-white relative z-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-shadow">探索海洋的奥秘</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto opacity-90">
+                    记录学习旅程，分享研究成果，连接海洋科学的知识海洋
+                </p>
+                
+                <!-- 装饰性海洋生物图标 -->
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 opacity-20">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                        <path fill="currentColor" d="M256 56C137.9 56 56 137.9 56 256s81.9 200 200 200 200-81.9 200-200S374.1 56 256 56zm0 368c-92.6 0-168-75.4-168-168S163.4 88 256 88s168 75.4 168 168-75.4 168-168 168z"/>
+                        <path fill="currentColor" d="M256 144c-61.9 0-112 50.1-112 112s50.1 112 112 112 112-50.1 112-112-50.1-112-112-112zm0 192c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/>
+                        <path fill="currentColor" d="M368 256c0 61.9-50.1 112-112 112s-112-50.1-112-112 50.1-112 112-112 112 50.1 112 112z"/>
+                    </svg>
+                </div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 opacity-20">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                        <path fill="currentColor" d="M256 56C137.9 56 56 137.9 56 256s81.9 200 200 200 200-81.9 200-200S374.1 56 256 56zm0 368c-92.6 0-168-75.4-168-168S163.4 88 256 88s168 75.4 168 168-75.4 168-168 168z"/>
+                        <path fill="currentColor" d="M256 144c-61.9 0-112 50.1-112 112s50.1 112 112 112 112-50.1 112-112-50.1-112-112-112zm0 192c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/>
+                        <path fill="currentColor" d="M368 256c0 61.9-50.1 112-112 112s-112-50.1-112-112 50.1-112 112-112 112 50.1 112 112z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 波浪装饰 -->
+            <div class="absolute bottom-0 left-0 right-0 h-16 overflow-hidden">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-white">
+                    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 课堂收获部分 -->
+        <section id="class-notes" class="mb-16 content-section active">
+            <div class="bg-white rounded-xl shadow-custom p-6 md:p-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center mb-6">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bdf0b85829384e9b93d887dd5040192d~tplv-a9rns2rl98-image.image?rcl=20251026131539854FC17156B5A744D71F&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1764047765&x-signature=3cRv3AoAWC0Xy4lqny7PSL4seOU%3D" alt="海洋图标" class="w-16 h-16 mr-4">
+                    <h2 class="text-2xl md:text-3xl font-bold text-primary">课堂收获</h2>
+                </div>
+                
+                <!-- 波浪分隔线 -->
+                <div class="w-full h-6 mb-8 overflow-hidden">
+                    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-primary">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                
+                <!-- 学生选择按钮 -->
+                <div class="flex flex-wrap gap-4 mb-8 justify-center">
+                    <button id="student1-btn" class="student-btn bg-gradient-button text-white px-6 py-3 rounded-lg font-medium transition-custom shadow-md hover:shadow-lg active">
+                        石文达
+                    </button>
+                    <button id="student2-btn" class="student-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-custom shadow-md hover:shadow-lg">
+                        陈宣宇
+                    </button>
+                </div>
+                
+                <!-- 学生1的笔记 -->
+                <div id="student1-notes" class="student-notes">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 第一节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="150">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第一节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>善用AI</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>多方法解决问题</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>多读书</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>ABC方法</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第二节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第二节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>AI知识外脑（不是知识外包）</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>编程工具trae</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>物理海洋分析重点：层化和旋转</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第三节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="250">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第三节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>英语很重要，可以尝试用英语提问AI</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>Class map图</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>层化相关知识</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>物理海洋相关资源网站</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第四节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第四节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>Ns方程在不同条件下的简化</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>地转偏向力的判断和分析</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>利用地转偏向力根据风向或者地转高度判断流的方向</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第五节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="350">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第五节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>位势涡度的概念和表达公式</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>涡度的分类</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>罗斯贝波的形成机制</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 学生2的笔记 -->
+                <div id="student2-notes" class="student-notes hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 第一节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="150">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第一节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>使用ABC方法，学到了如何更好、更准确的使用AI搜索内容</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>知道了世界上风速最大和流场最大的地方</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>知道了风速和流场间的关系以及导致风速流速大的因素</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第二节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第二节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>在做中学</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>学会使用工具获取知识但不要外包大脑</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>位温与温度的区别</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第三节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="250">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第三节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>认识到海洋的层化、连续现象</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>了解了EOF</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>学会使用数据网站画图</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第四节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第四节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>了解了地转现象和科里奥利力。北半球向右，南半球向左</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>埃克曼漂流</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>学会判断流向</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 第五节课 -->
+                        <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="350">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-secondary">第五节课</h3>
+                            </div>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>涡度，位势涡度，PV</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>斯维尔德鲁普平衡</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-accent mt-1 mr-2"></i>
+                                    <span>计算涡度，画涡度线</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 调研成果部分 -->
+        <section id="research" class="mb-16 content-section">
+            <div class="bg-gradient-card rounded-xl shadow-custom p-6 md:p-8" data-aos="fade-up">
+                <div class="flex items-center mb-6">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bdf0b85829384e9b93d887dd5040192d~tplv-a9rns2rl98-image.image?rcl=20251026131539854FC17156B5A744D71F&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1764047765&x-signature=3cRv3AoAWC0Xy4lqny7PSL4seOU%3D" alt="海洋图标" class="w-16 h-16 mr-4">
+                    <h2 class="text-2xl md:text-3xl font-bold text-primary">调研成果展示</h2>
+                </div>
+                
+                <!-- 波浪分隔线 -->
+                <div class="w-full h-6 mb-8 overflow-hidden">
+                    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-primary">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                
+                <div class="prose max-w-none">
+                    <div class="bg-light rounded-lg p-6 mb-8" data-aos="fade-up" data-aos-delay="100">
+                        <div class="mb-6">
+                            <a href="https://tv.sohu.com/v/dXMvMzM4OTE2NDE2LzYzMDM1MDAwMC5zaHRtbA==.html" target="_blank" class="inline-flex items-center bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-custom">
+                                <i class="fa fa-play-circle mr-2"></i>
+                                观看相关视频：海底瀑布的奥秘
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary mb-4">海底瀑布：深海中沉默的"蓝色巨流"</h3>
+                        <p class="text-gray-700 mb-6">
+                            各位同学，今天我们要探索的，是一个藏在数千米深海、比陆地上所有瀑布加起来还要壮阔的自然奇观——海底瀑布。它没有李白笔下"飞流直下三千尺"的视觉冲击，却用无声的力量，成为调控地球气候的"隐形齿轮"。接下来，我们从定义、形成原理到全球影响，完整揭开它的神秘面纱。
+                        </p>
+                        
+                        <h4 class="text-xl font-semibold text-secondary mb-3">一、重新定义：不是"瀑布"，是"流动的液态山脉"</h4>
+                        <p class="text-gray-700 mb-4">
+                            首先要打破一个认知误区：海底瀑布并非水体悬空坠落，而是由海水密度差异驱动、沿海底地形大规模俯冲的带状洋流。我们可以把它类比成"海底的超级滑梯"——高密度海水就是"体重更重的孩子"，会沿着海底斜坡持续向下滑动，形成肉眼不可见的"水墙"。
+                        </p>
+                        
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-6">
+                            <p class="font-medium text-secondary">以全球最典型的丹麦海峡海底瀑布为例，其数据足以颠覆想象：</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                                <li><span class="font-medium">位置：</span>藏匿于格陵兰岛与冰岛之间的丹麦海峡海底，深度介于2000米至4000米的黑暗区域。</li>
+                                <li><span class="font-medium">尺度：</span>"宽度"超160公里，相当于北京到天津的直线距离；"落差"约3500米，是尼亚加拉大瀑布落差的30倍以上。</li>
+                                <li><span class="font-medium">流量：</span>每秒有500万立方米海水倾泻而下，是全球所有河流（亚马逊河、长江等）总流量的30倍。若用这些水填满标准足球场，1秒钟就能堆到30层楼的高度。</li>
+                            </ul>
+                        </div>
+                        
+                        <h4 class="text-xl font-semibold text-secondary mb-3">二、形成原理：四步曲构建"深海奔涌"的完整链条</h4>
+                        <p class="text-gray-700 mb-4">
+                            海底瀑布的诞生，是"密度制造""动力积累""地形加速"与"循环补给"环环相扣的结果，每个环节都有清晰的物理逻辑：
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div class="bg-white rounded-lg shadow-sm p-4 border-t-4 border-primary">
+                                <h5 class="font-semibold text-secondary mb-2">第一步：表层海水的"密度工厂"</h5>
+                                <p class="text-gray-700 text-sm">高纬度海域通过温度冷却和盐度提升制造"重海水"，温度每降1℃，密度约增0.001克/立方厘米；盐度每增1‰，密度约增0.0008克/立方厘米。</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-sm p-4 border-t-4 border-primary">
+                                <h5 class="font-semibold text-secondary mb-2">第二步：密度差的"临界突破"</h5>
+                                <p class="text-gray-700 text-sm">高密度海水在大陆架边缘堆积形成"水下高密度水团"，当重量超过海底地形摩擦力时，流动的"开关"正式开启。</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-sm p-4 border-t-4 border-primary">
+                                <h5 class="font-semibold text-secondary mb-2">第三步：海底地形的"引导与加速"</h5>
+                                <p class="text-gray-700 text-sm">大陆坡、海槛与海沟共同作用，使海水从"缓滑"变为"俯冲"，流速从每秒几米飙升至200多米，形成真正的"海底瀑布"。</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-sm p-4 border-t-4 border-primary">
+                                <h5 class="font-semibold text-secondary mb-2">第四步：持续流动的"能量补给"</h5>
+                                <p class="text-gray-700 text-sm">高纬度海域的"密度制造"全年不停，新的高密度海水不断补充，同时深海低密度海水通过"上升流"补充到表层，形成循环。</p>
+                            </div>
+                        </div>
+                        
+                        <h4 class="text-xl font-semibold text-secondary mb-3">三、看不见的"地球工程师"：深刻影响全球气候与生态</h4>
+                        <p class="text-gray-700 mb-4">
+                            尽管藏在深海，海底瀑布却像"隐形工程师"，调控着地球的关键系统：
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-light rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fa fa-globe text-primary text-xl mr-2"></i>
+                                    <h5 class="font-semibold text-secondary">全球温度的"传送带"</h5>
+                                </div>
+                                <p class="text-gray-700 text-sm">俯冲的高密度海水形成跨越全球的"温盐环流"，像地球的"中央暖气"，把赤道热量输送到高纬度。</p>
+                            </div>
+                            
+                            <div class="bg-light rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fa fa-leaf text-primary text-xl mr-2"></i>
+                                    <h5 class="font-semibold text-secondary">深海生物的"食物通道"</h5>
+                                </div>
+                                <p class="text-gray-700 text-sm">表层海水下沉时，会把浮游植物、有机物带入深海，成为磷虾、安康鱼等深海生物的"口粮"。</p>
+                            </div>
+                            
+                            <div class="bg-light rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fa fa-mountain text-primary text-xl mr-2"></i>
+                                    <h5 class="font-semibold text-secondary">海底地形的"雕刻刀"</h5>
+                                </div>
+                                <p class="text-gray-700 text-sm">高速水流会冲刷海底泥沙与岩石，在瀑布下方形成巨大的"冲刷谷"，持续改变海底地貌。</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 italic">
+                            最后想和大家分享一个冷知识：人类直到1964年才首次发现海底瀑布——科学家通过测量海底温度与盐度的突变，才"抓"到这股隐形的巨流。它藏在深海黑暗里，没有浪花与轰鸣，却用亿万年的奔涌，默默守护着地球的"呼吸"。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源链接部分 -->
+        <section id="resources" class="mb-16 content-section">
+            <div class="bg-gradient-card rounded-xl shadow-custom p-6 md:p-8" data-aos="fade-up">
+                <div class="flex items-center mb-6">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bdf0b85829384e9b93d887dd5040192d~tplv-a9rns2rl98-image.image?rcl=20251026131539854FC17156B5A744D71F&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1764047765&x-signature=3cRv3AoAWC0Xy4lqny7PSL4seOU%3D" alt="海洋图标" class="w-16 h-16 mr-4">
+                    <h2 class="text-2xl md:text-3xl font-bold text-primary">资源链接分享</h2>
+                </div>
+                
+                <!-- 波浪分隔线 -->
+                <div class="w-full h-6 mb-8 overflow-hidden">
+                    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-primary">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- AI工具资源 -->
+                    <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                                <i class="fa fa-robot"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-secondary">AI工具资源</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>aitoolhunt.com</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>doubao.com/code/chat</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>theresanaiforthat.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 海洋与地球科学资源 -->
+                    <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                                <i class="fa fa-globe"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-secondary">海洋与地球科学资源</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>metaso.cn</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>earth.nullschool.net</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>trae.com.cn</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 学术资源 -->
+                    <div class="bg-light rounded-lg p-5 shadow-sm hover-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                                <i class="fa fa-book"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-secondary">学术资源</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>cnki.net</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>jiumodiary.com</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-accent mt-1 mr-2"></i>
+                                <span>coursehome.zhihuishu.com/courseHome/1000009222#teachTeam</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">海洋科学学习成果展示</h3>
+                    <p class="text-gray-400">记录学习旅程，分享研究成果</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-envelope text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 海洋科学学习成果展示. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 学生笔记切换
+            const student1Btn = document.getElementById('student1-btn');
+            const student2Btn = document.getElementById('student2-btn');
+            const student1Notes = document.getElementById('student1-notes');
+            const student2Notes = document.getElementById('student2-notes');
+            
+            student1Btn.addEventListener('click', function() {
+                student1Btn.classList.add('bg-gradient-button', 'text-white');
+                student1Btn.classList.remove('bg-gray-200', 'text-gray-700');
+                student2Btn.classList.add('bg-gray-200', 'text-gray-700');
+                student2Btn.classList.remove('bg-gradient-button', 'text-white');
+                
+                student1Notes.classList.remove('hidden');
+                student2Notes.classList.add('hidden');
+                
+                // 重新触发AOS动画
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 100);
+            });
+            
+            student2Btn.addEventListener('click', function() {
+                student2Btn.classList.add('bg-primary', 'text-white');
+                student2Btn.classList.remove('bg-gray-200', 'text-gray-700');
+                student1Btn.classList.add('bg-gray-200', 'text-gray-700');
+                student1Btn.classList.remove('bg-primary', 'text-white');
+                
+                student2Notes.classList.remove('hidden');
+                student1Notes.classList.add('hidden');
+                
+                // 重新触发AOS动画
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 100);
+            });
+            
+            // 内容区域滚动动画
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            function checkSections() {
+                const triggerBottom = window.innerHeight * 0.8;
+                
+                contentSections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    
+                    if (sectionTop < triggerBottom) {
+                        section.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkSections);
+            checkSections(); // 初始检查
+        });
+    </script>
+</body>
+</html>
